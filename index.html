@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr" class="Dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agoratchi K — Portfolio</title>
+
+  <!-- Tailwind v2 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --indigo: #6366f1;
+      --bg-light: #f9fafb;
+      --bg-dark: #0f172a;
+    }
+
+    html, body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeInUp { animation: fadeInUp 0.7s ease-out forwards; opacity: 0; }
+
+    /* Small helper for section titles (since @apply not runnable in <style>) */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #4f46e5; /* indigo-600 */
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    /* Improve focus outlines for accessibility */
+    :focus { outline: 3px solid rgba(99,102,241,0.25); outline-offset: 2px; }
+
+    /* Header reserved space to avoid content jumping due to fixed header */
+    .page-header-spacer { height: 64px; }
+
+    /* Simple card bg for dark mode */
+    .card-bg { background-color: white; }
+    .dark .card-bg { background-color: #111827; }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+
+  <!-- HEADER (fixed) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-800 shadow-md">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+      <a href="#" class="flex items-center space-x-3" aria-label="Aller à l'accueil">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-pink-500 flex items-center justify-center text-white font-bold">A</div>
+        <span class="text-lg font-bold text-indigo-600 dark:text-indigo-300">Agoratchi K</span>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-6" aria-label="Navigation principale">
+        <a href="#about" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500">À propos</a>
+        <a href="#projects" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500">Projets</a>
+        <a href="#skills" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500">Compétences</a>
+        <a href="#timeline" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500">Parcours</a>
+        <a href="#contact" class="text-gray-700 dark:text-gray-300 hover:text-indigo-500">Contact</a>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <button id="darkToggle" aria-label="Basculer mode sombre" class="p-2 rounded-md bg-gray-100 dark:bg-gray-700">
+          <span id="darkIcon">🌙</span>
+        </button>
+
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" aria-controls="mobileMenu" aria-expanded="false" class="md:hidden p-2 rounded-md bg-gray-100 dark:bg-gray-700">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden bg-white dark:bg-gray-800 border-t hidden" role="menu" aria-label="Menu mobile">
+      <div class="px-4 py-3 space-y-2">
+        <a href="#about" class="block" role="menuitem">À propos</a>
+        <a href="#projects" class="block" role="menuitem">Projets</a>
+        <a href="#skills" class="block" role="menuitem">Compétences</a>
+        <a href="#timeline" class="block" role="menuitem">Parcours</a>
+        <a href="#contact" class="block" role="menuitem">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Spacer for fixed header -->
+  <div class="page-header-spacer" aria-hidden="true"></div>
+
+  <!-- HERO (fullscreen-ish) -->
+  <section id="hero" class="min-h-[60vh] flex items-center justify-center text-center px-4 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white">
+    <div class="max-w-4xl space-y-6">
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight animate-fadeInUp">Bienvenue — Agoratchi K</h1>
+      =<style="amation-delay:0.05s;"
+      <p class="text-lg md:text-xl max-w-3xl mx-auto animate-fadeInUp" style="animation-delay:0.08s;">
+        Développeur web & créateur d’expériences interactives. J'aide les projets à devenir clairs, rapides et agréables à utiliser.
+      </p>
+      <div class="flex items-center justify-center space-x-4 animate-fadeInUp" style="animation-delay:0.14s;">
+        <a href="#projects" class="bg-white text-indigo-600 font-semibold px-6 py-3 rounded-full shadow-lg transform hover:scale-105 transition">Voir mes projets</a>
+        <a href="#contact" class="border border-white text-white px-5 py-3 rounded-full hover:bg-white/10 transition">Me contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CV CARD -->
+  <section id="cv-card" class="px-4 py-12">
+    <div class="max-w-md mx-auto rounded-xl border border-indigo-500 card-bg shadow-lg p-6 text-center animate-fadeInUp">
+      <h2 class="text-2xl md:text-3xl font-bold text-indigo-600 dark:text-indigo-400 mb-2">Agoratchi K</h2>
+      <p class="text-gray-600 dark:text-gray-300 mb-3">Entrepreneur • Créateur d'applications financières IA</p>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">📧 <a href="mailto:rochefor45@gmail.com" class="underline">rochefor45@gmail.com</a></p>
+
+      <div class="flex justify-center items-center space-x-4">
+        <a href="https://www.instagram.com/rochefortapp" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" class="w-8 h-8 hover:scale-110 transition-transform" />
+        </a>
+        <a href="https://twitter.com/wilf98801" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" class="w-8 h-8 hover:scale-110 transition-transform" />
+        </a>
+        <a href="#contact" aria-label="Contact" class="ml-2 px-3 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition">Me contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="max-w-3xl mx-auto px-4 py-12">
+    <h2 class="section-title">À propos de moi</h2>
+    <div class="prose max-w-none text-center mx-auto">
+      <p>
+        Autodidacte en développement web, je me suis spécialisé en HTML, CSS/Tailwind et JavaScript. J’aime transformer des idées en interfaces intuitives et rapides. Mon approche : simplicité, accessibilité et performance.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="section-title">Projets sélectionnés</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Project 1 -->
+      <article class="rounded-lg shadow-lg p-6 bg-white dark:bg-gray-800 transition transform hover:-translate-y-1" tabindex="0" aria-labelledby="proj1">
+        <h3 id="proj1" class="text-xl font-bold text-indigo-600 mb-2">Portfolio personnel</h3>
+        <p class="text-gray-600 dark:text-gray-300 mb-4">Vitrine responsive avec animations, gestion dark mode et sections accessibles.</p>
+        <div class="flex items-center justify-between">
+          <a href="#projects" class="text-indigo-600 hover:underline">Voir plus</a>
+          <span class="text-sm text-gray-500">HTML • Tailwind • JS</span>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="rounded-lg shadow-lg p-6 bg-white dark:bg-gray-800 transition transform hover:-translate-y-1" tabindex="0" aria-labelledby="proj2">
+        <h3 id="proj2" class="text-xl font-bold text-indigo-600 mb-2">App météo</h3>
+        <p class="text-gray-600 dark:text-gray-300 mb-4">Application météo temps réel via API, avec gestion d'erreurs et UI mobile-first.</p>
+        <div class="flex items-center justify-between">
+          <a href="#projects" class="text-indigo-600 hover:underline">Voir plus</a>
+          <span class="text-sm text-gray-500">JS • API • Responsive</span>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="rounded-lg shadow-lg p-6 bg-white dark:bg-gray-800 transition transform hover:-translate-y-1" tabindex="0" aria-labelledby="proj3">
+        <h3 id="proj3" class="text-xl font-bold text-indigo-600 mb-2">Landing page</h3>
+        <p class="text-gray-600 dark:text-gray-300 mb-4">Landing marketing optimisée pour conversion, responsive et accessible.</p>
+        <div class="flex items-center justify-between">
+          <a href="#projects" class="text-indigo-600 hover:underline">Voir plus</a>
+          <span class="text-sm text-gray-500">UX • HTML • CSS</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="max-w-3xl mx-auto px-4 py-12 text-center">
+    <h2 class="section-title">Compétences</h2>
+
+    <button id="toggleSkills" class="mb-6 rounded bg-indigo-600 px-6 py-2 text-white hover:bg-indigo-700 transition transform hover:scale-105" aria-expanded="false">
+      Voir / Masquer les compétences
+    </button>
+
+    <div id="skillsContent" class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto" style="display:none;">
+      <div class="rounded-lg p-4 bg-white dark:bg-gray-800 shadow">
+        <h4 class="font-semibold text-indigo-600 mb-1">Frontend</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-300">HTML5 • CSS3 • Tailwind • JavaScript • Responsive</p>
+      </div>
+      <div class="rounded-lg p-4 bg-white dark:bg-gray-800 shadow">
+        <h4 class="font-semibold text-indigo-600 mb-1">Outils</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-300">Git • Figma • VSCode</p>
+      </div>
+      <div class="rounded-lg p-4 bg-white dark:bg-gray-800 shadow">
+        <h4 class="font-semibold text-indigo-600 mb-1">Back / APIs</h4>
+        <p class="text-sm text-gray-600 dark:text-gray-300">Node.js • Express • MongoDB (en cours)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" class="max-w-4xl mx-auto px-4 py-12">
+    <h2 class="section-title">Mon parcours</h2>
+    <div class="relative border-l-4 border-indigo-500 dark:border-indigo-400 pl-6">
+      <div class="mb-10">
+        <span class="absolute -left-3 mt-1 w-6 h-6 bg-indigo-500 rounded-full"></span>
+        <h3 class="text-lg font-bold text-indigo-600 dark:text-indigo-400">2020 — Début en pâtisserie</h3>
+        <p class="text-gray-600 dark:text-gray-300 mt-2">Formation et pratique en pâtisserie artisanale — développement du sens du détail.</p>
+      </div>
+
+      <div class="mb-10">
+        <span class="absolute -left-3 mt-1 w-6 h-6 bg-indigo-500 rounded-full"></span>
+        <h3 class="text-lg font-bold text-indigo-600 dark:text-indigo-400">2022 — Découverte du code</h3>
+        <p class="text-gray-600 dark:text-gray-300 mt-2">Premiers projets en HTML, CSS et JavaScript. Passion pour le design.</p>
+      </div>
+
+      <div class="mb-10">
+        <span class="absolute -left-3 mt-1 w-6 h-6 bg-indigo-500 rounded-full"></span>
+        <h3 class="text-lg font-bold text-indigo-600 dark:text-indigo-400">2023 — Projets personnels</h3>
+        <p class="text-gray-600 dark:text-gray-300 mt-2">Portfolio, app météo, landing page — pratique full workflow.</p>
+      </div>
+
+      <div class="mb-10">
+        <span class="absolute -left-3 mt-1 w-6 h-6 bg-indigo-500 rounded-full"></span>
+        <h3 class="text-lg font-bold text-indigo-600 dark:text-indigo-400">2025 — RocheFortApp</h3>
+        <p class="text-gray-600 dark:text-gray-300 mt-2">Lancement de RocheFortApp : coach financier IA pour mieux gérer un budget.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="px-4 py-12">
+    <h2 class="section-title">Contact</h2>
+    <div class="max-w-3xl mx-auto grid md:grid-cols-2 gap-6">
+      <!-- Contact card -->
+      <div class="rounded-lg border-2 border-indigo-500 p-6 bg-transparent shadow card-bg">
+        <h3 class="text-xl font-bold text-indigo-600 mb-2">Agoratchi K</h3>
+        <p class="text-gray-600 dark:text-gray-300 mb-2">Pâtissier & Développeur Web</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">📧 <a href="mailto:rochefor45@gmail.com" class="underline">rochefor45@gmail.com</a></p>
+        <div class="flex space-x-3">
+          <a href="https://www.instagram.com/rochefortapp" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Instagram</a>
+          <a href="https://twitter.com/wilf98801" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">X</a>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <form id="contactForm" class="rounded-lg p-6 bg-white dark:bg-gray-800 shadow" action="mailto:rochefor45@gmail.com" method="post" encType="text/plain" aria-label="Formulaire de contact">
+        <label class="block mb-2 text-sm font-medium">Nom</label>
+        <input name="Nom" class="w-full mb-3 px-3 py-2 rounded border" placeholder="Votre nom" required>
+
+        <label class="block mb-2 text-sm font-medium">Email</label>
+        <input name="Email" type="email" class="w-full mb-3 px-3 py-2 rounded border" placeholder="votre.email@example.com" required>
+
+        <label class="block mb-2 text-sm font-medium">Message</label>
+        <textarea name="Message" rows="4" class="w-full mb-4 px-3 py-2 rounded border" placeholder="Votre message..." required></textarea>
+
+        <div class="flex items-center justify-between">
+          <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition">Envoyer</button>
+          <button type="button" id="copyEmail" class="text-sm text-gray-500 hover:underline">Copier email</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-gray-200 dark:border-gray-800 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+      <p class="text-sm text-gray-600 dark:text-gray-400">© <span id="year"></span> Agoratchi K — Tous droits réservés</p>
+      <div class="text-sm text-gray-600 dark:text-gray-400 mt-3 md:mt-0">Fait avec ❤️ • <a href="#contact" class="underline">Me contacter</a></div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => {
+      const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+      mobileBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Dark mode toggle (persist in localStorage)
+    const darkToggle = document.getElementById('darkToggle');
+    const darkIcon = document.getElementById('darkIcon');
+    const userPref = localStorage.getItem('site-dark');
+
+    if (userPref === 'true') {
+      document.documentElement.classList.add('dark');
+      darkIcon.textContent = '☀️';
+    } else if (userPref === 'false') {
+      document.documentElement.classList.remove('dark');
+      darkIcon.textContent = '🌙';
+    }
+
+    darkToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('site-dark', isDark ? 'true' : 'false');
+      darkIcon.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    // Skills toggle
+    const toggleSkills = document.getElementById('toggleSkills');
+    const skillsContent = document.getElementById('skillsContent');
+    toggleSkills.addEventListener('click', () => {
+      const isHidden = skillsContent.style.display === '' || skillsContent.style.display === 'none';
+      skillsContent.style.display = isHidden ? 'grid' : 'none';
+      toggleSkills.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    });
+
+    // IntersectionObserver for reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fadeInUp');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    // Observe main sections
+    document.querySelectorAll('section').forEach(sec => observer.observe(sec));
+
+    // Copy email button
+    document.getElementById('copyEmail').addEventListener('click', () => {
+      navigator.clipboard?.writeText('rochefor45@gmail.com').then(() => {
+        const btn = document.getElementById('copyEmail');
+        const prev = btn.textContent;
+        btn.textContent = 'Copié !';
+        setTimeout(() => btn.textContent = prev, 1500);
+      }).catch(() => alert('Impossible de copier l\'email'));
+    });
+
+    // Small accessibility: close mobile menu on link click
+    document.querySelectorAll('#mobileMenu a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
